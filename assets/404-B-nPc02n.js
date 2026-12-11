@@ -1,0 +1,1 @@
+import{a as e,t,u as n}from"./index-DhyJRn6E.js";var r={},i={class:`http-404`};function a(t,r){return n(),e(`div`,i,`404 🙈`)}var o=t(r,[[`render`,a],[`__scopeId`,`data-v-819c66bf`]]);export{o as default};
