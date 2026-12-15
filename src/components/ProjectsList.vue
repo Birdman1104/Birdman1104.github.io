@@ -1,21 +1,24 @@
 <template>
-  <div>
-    <div class="projects-list">
+  <div class="projects-list">
+    <article
+      v-for="project in projects"
+      :key="project.id"
+      class="project-item"
+      :class="{ wide: project.isWide, high: project.isHigh }"
+      role="link"
+      tabindex="0"
+      @click="openURL(project.url)"
+      @keydown.enter="openURL(project.url)"
+    >
       <div
-        v-for="project in projects"
-        :key="project.id"
-        @click="openURL(project.url)"
-        class="project-item"
-        :class="{ wide: project.isWide, high: project.isHigh }"
-      >
-        <div class="project-item-image" :style="{ 'background-image': 'url(' + project.iconUrl + ')' }"></div>
-        <div class="title-bar" :style="{ 'background-color': project.accentColor + 'DD' }">
-          <div class="title-text">
-            {{ project.name }}
-          </div>
-        </div>
+        class="project-item-image"
+        :style="{ 'background-image': 'url(' + project.iconUrl + ')' }"
+      ></div>
+      <div class="title-bar" :style="{ 'background-color': project.accentColor + 'E6' }">
+        <div class="title-text">{{ project.name }}</div>
+        <span class="open-hint" aria-hidden="true">↗</span>
       </div>
-    </div>
+    </article>
   </div>
 </template>
 
@@ -31,14 +34,35 @@ function openURL(url: string) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="less">
+@import "../css/variables.less";
+
+.projects-list {
+  display: grid;
+  gap: 1rem;
+}
+
 .project-item {
-  height: 300px;
-  margin-bottom: 20px;
+  height: 260px;
   width: 100%;
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  border-radius: @radius;
+  border: 1px solid @borderColor;
+  background: @surfaceColor;
+  outline: none;
+  transition:
+    border-color @duration @easeOut,
+    transform @duration @easeOut,
+    box-shadow @duration @easeOut;
+}
+
+.project-item:hover,
+.project-item:focus-visible {
+  border-color: rgba(62, 207, 142, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 .project-item-image {
@@ -46,47 +70,64 @@ function openURL(url: string) {
   background-position: center;
   height: 100%;
   width: 100%;
-  transition: all 0.2s;
-}
-.project-item-image:hover {
-  -webkit-transform: scale(1.1);
-  -ms-transform: scale(1.1);
-  transform: scale(1.1);
+  transition: transform 0.45s @easeOut;
 }
 
-.project-item:hover {
-  filter: brightness(120%);
+.project-item:hover .project-item-image,
+.project-item:focus-visible .project-item-image {
+  transform: scale(1.06);
 }
 
 .title-bar {
   position: absolute;
-  bottom: 0px;
-  width: 100%;
-  background-color: #222222;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  backdrop-filter: blur(6px);
 }
 
 .title-text {
-  padding: 10px;
+  font-family: 'Syne', 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.open-hint {
+  flex-shrink: 0;
+  opacity: 0.7;
+  font-size: 0.95rem;
+  transition: opacity @durationFast @easeOut, transform @durationFast @easeOut;
+}
+
+.project-item:hover .open-hint {
+  opacity: 1;
+  transform: translate(2px, -2px);
 }
 
 @media only screen and (min-width: 620px) {
   .projects-list {
     max-width: 900px;
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-gap: 20px;
-    grid-auto-rows: minmax(250px, auto);
+    gap: 1.15rem;
+    grid-auto-rows: minmax(240px, auto);
   }
 
   .project-item {
-    margin: 0px;
     height: 100%;
-    width: 100%;
+    min-height: 240px;
   }
 
   .wide {
     grid-column-end: span 2;
   }
+
   .high {
     grid-row-end: span 2;
   }

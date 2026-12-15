@@ -1,16 +1,14 @@
 <template>
-  <div>
+  <div class="skill">
     <div class="skill-name">{{ name }}</div>
-
-    <div class="skill-rate">
+    <div class="skill-rate" :aria-label="`${rate} out of 5`">
       <div
         v-for="n in 5"
         :key="n"
-        class="circle"
-        :class="n <= rate ? 'circle-full' : 'circle-empty'"
+        class="pip"
+        :class="n <= rate ? 'pip-full' : 'pip-empty'"
       ></div>
     </div>
-    <div class="clear"></div>
   </div>
 </template>
 
@@ -24,37 +22,54 @@ defineProps<{
 <style scoped lang="less">
 @import "../css/variables.less";
 
-.clear {
-  clear: both;
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
 }
 
 .skill-name {
-  float: left;
-  width: 220px;
+  width: 210px;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: @textMuted;
 }
 
 .skill-rate {
-  float: left;
-  width: 80px;
-  padding-top: 11px;
+  display: flex;
+  gap: 4px;
 }
 
-.circle {
-  float: left;
-  border-radius: 5px;
-  height: 10px;
-  width: 10px;
-  border: 0px solid @skillRateCircleColor;
-  background-color: transparent;
-  opacity: 0.6;
-  margin: 0px 2px;
+.pip {
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+  transition: background @durationFast @easeOut;
 }
-.circle-full {
-  background-color: @skillRateCircleColor;
+
+.pip-full {
+  background: @accentColor;
 }
-.circle-empty {
-  border-width: 1px;
-  width: 8px;
-  height: 8px;
+
+.pip-empty {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+  height: 6px;
+  width: 14px;
+}
+
+@media only screen and (max-width: 480px) {
+  .skill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .skill-name {
+    width: auto;
+  }
 }
 </style>

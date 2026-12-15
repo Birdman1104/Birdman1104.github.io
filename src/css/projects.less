@@ -1,59 +1,63 @@
+@import './variables.less';
+
 .dialog-content {
+  .paragraph {
+    margin: 20px 0;
+  }
 
-    // Add custom styles for your projects descriptions here
+  .center {
+    text-align: center;
+  }
 
-    .paragraph {
-        margin: 20px 0px;
-    }
+  iframe.youtube {
+    width: 100%;
+    min-height: 300px;
+    border-radius: @radiusSm;
+  }
 
-    .center {
-        text-align: center;
-    }
+  .phone-screenshot {
+    width: 100%;
+    border-radius: @radiusSm;
+  }
 
+  .pc-screenshot {
+    width: 100%;
+    border-radius: @radiusSm;
+  }
+
+  .notice {
+    border: 1px solid rgba(62, 207, 142, 0.35);
+    background-color: @accentSoft;
+    color: @accentHover;
+    padding: 12px 14px;
+    border-radius: @radiusSm;
+  }
+
+  a {
+    color: @accentColor;
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: @accentHover;
+  }
+
+  @media only screen and (min-width: 620px) {
     iframe.youtube {
-        width: 100%;
-        min-height: 300px;
+      max-width: 728px;
+      height: 409px;
     }
 
     .phone-screenshot {
-        width: 100%;
+      margin: 15px;
+      width: 300px;
     }
 
     .pc-screenshot {
-        width: 100%;
+      margin: 15px;
+      width: 400px;
     }
-
-    .notice {
-        border:1px solid rgb(0, 85, 0);
-        background-color: rgb(144, 196, 144);
-        color: rgb(1, 99, 1);
-        padding: 10px;
-    }
-
-    a {
-        color:#696969;
-        opacity: 1;
-        text-decoration: underline;
-    }
-    
-    a:hover {
-        opacity: 0.6;
-    }
-
-    @media only screen and (min-width: 620px){
-        iframe.youtube {
-            max-width: 728px;
-            height: 409px;
-        }
-
-        .phone-screenshot {
-            margin: 15px;
-            width : 300px;
-        }
-    
-        .pc-screenshot {
-            margin: 15px;
-            width : 400px;
-        }
-    }
+  }
 }

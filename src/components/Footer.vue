@@ -1,48 +1,108 @@
 <template>
-  <div class="footer">
-    <div class="left">
-      <a href="https://github.com/schouffy/gamedev-portfolio" target="blank">Portfolio</a> by schouffy
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">Arsen Mazmanyan</span>
+          <span class="brand-tag">HTML5 Game Developer</span>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="mailto:arsenmazmanyan11@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/arsenmazmanyan1104/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Birdman1104/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://t.me/Birdman1104" target="_blank" rel="noopener">Telegram</a>
+      </nav>
     </div>
-    <div class="right">
-      Reach me at <a href="mailto:arsenmazmanyan11@gmail.com">arsenmazmanyan11@gmail.com</a> or
-      <router-link to="/contact">through here</router-link>
-    </div>
-  </div>
+  </footer>
 </template>
 
 <style scoped lang="less">
 @import "../css/variables.less";
 
 .footer {
-  background-color: @bodyBgColor;
   width: 100%;
-  font-size: 0.8em;
-  opacity: 0.7;
-  padding-bottom: 30px;
+  border-top: 1px solid @borderColor;
+  background: rgba(11, 14, 18, 0.75);
 }
 
-.left,
-.right {
-  padding-top: 10px;
-  text-align: center;
+.footer-inner {
+  max-width: @maxWidth;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 8px;
+  height: 8px;
+  background: @accentColor;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 0 3px @accentSoft;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-family: 'Syne', 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  color: @textColor;
+}
+
+.brand-tag {
+  font-size: 0.7rem;
+  color: @textDim;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+}
+
+.footer-links a {
+  color: @textMuted;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 1;
+  transition: color @durationFast @easeOut;
+}
+
+.footer-links a:hover {
+  color: @accentHover;
 }
 
 @media only screen and (min-width: 620px) {
-  .footer {
-    padding: 0;
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 2.5rem 2.25rem;
   }
 
-  .left,
-  .right {
-    padding: 20px;
-  }
-
-  .left {
-    float: left;
-  }
-
-  .right {
-    float: right;
+  .footer-links {
+    justify-content: flex-end;
   }
 }
 </style>
