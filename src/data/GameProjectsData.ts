@@ -18,6 +18,13 @@ export default [
     true,
   ),
   new ProjectData(
+    "project-14",
+    "2048 Qubed (Three.js)",
+    "img/projects/qube-2048.webp",
+    `https://birdman1104.github.io/2048-qubed/`,
+    "#ff7a3a",
+  ),
+  new ProjectData(
     "project-8",
     "Playable Ad for Panic Singer (PixiJS)",
     "img/projects/panic-singer.webp",
