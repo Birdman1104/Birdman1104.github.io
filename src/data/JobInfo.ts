@@ -14,8 +14,6 @@ export default class JobInfo {
     startDate: string;
     endDate: string;
   }) {
-    console.warn(data);
-
     this.title = data.title;
     this.company = data.company;
     this.responsibilities = data.responsibilities;
