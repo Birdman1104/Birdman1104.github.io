@@ -25,6 +25,13 @@ export default [
     "#ff7a3a",
   ),
   new ProjectData(
+    "project-15",
+    "Scenes Switching Animation (PixiJS)",
+    "img/projects/scenes-animation.webp",
+    `https://birdman1104.github.io/scenes-animation/`,
+    "#6c5ce7",
+  ),
+  new ProjectData(
     "project-8",
     "Playable Ad for Panic Singer (PixiJS)",
     "img/projects/panic-singer.webp",
